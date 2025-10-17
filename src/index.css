@@ -21,6 +21,7 @@ body {
     margin: 0;
     background-color: var(--background-secondary);
     color: var(--text-primary);
+    font-size: 15px;
 }
 
 #root {
@@ -56,6 +57,43 @@ body {
     border-left-color: var(--accent-primary);
     animation: spin 1s ease infinite;
     margin: 2rem auto;
+}
+
+/* Animated Burger Icon */
+.burger-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 24px;
+    height: 24px;
+    z-index: 10;
+}
+
+.burger-button span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-secondary);
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    transform-origin: 1px;
+}
+
+.burger-button.open span:nth-of-type(1) {
+    transform: rotate(45deg) translate(2px, -2px);
+}
+
+.burger-button.open span:nth-of-type(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.burger-button.open span:nth-of-type(3) {
+    transform: rotate(-45deg) translate(2px, 2px);
 }
 
 /* Basic component styles for re-use */
@@ -160,6 +198,7 @@ tbody tr:hover {
 .form-group {
     display: flex;
     flex-direction: column;
+    margin-bottom: 1.5rem;
 }
 
 .form-group label {
@@ -186,7 +225,7 @@ tbody tr:hover {
 
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .main-content {
         margin-left: var(--sidebar-collapsed-width) !important;
     }

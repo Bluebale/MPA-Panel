@@ -66,6 +66,7 @@ const App = () => {
     }
 
     const isEffectivelyCollapsed = window.innerWidth >= 768 ? isSidebarCollapsed : !isMobileOpen;
+    const isMenuOpen = isMobileOpen || (window.innerWidth >= 768 && !isSidebarCollapsed);
 
     const styles = {
         mainContent: { 
@@ -104,6 +105,7 @@ const App = () => {
                 <Header 
                     currentRole={currentRole} 
                     onToggleSidebar={toggleSidebar}
+                    isMenuOpen={isMenuOpen}
                 />
                 <div style={styles.pageContent} className="page-padding">
                     <Breadcrumbs pageKey={currentPage} />

@@ -2,7 +2,13 @@ import React from 'react';
 import { MOCK_DATA } from '../../data/mockData';
 import { LineChart } from '../../components/charts/LineChart';
 
-const StatCard = ({ title, value }: { title: string, value: string | number }) => (
+interface StatCardProps {
+    title: string;
+    value: string | number;
+}
+
+// FIX: Explicitly typing StatCard as React.FC resolves a TypeScript error. It ensures the 'key' prop, required by React for lists, is not incorrectly treated as a component prop.
+const StatCard: React.FC<StatCardProps> = ({ title, value }) => (
     <div className="card" style={{ padding: '1.5rem' }}>
         <h3 style={{ marginTop: 0, color: 'var(--text-secondary)', textTransform: 'capitalize', fontSize: '1rem', fontWeight: 500 }}>
             {title.replace(/([A-Z])/g, ' $1')}

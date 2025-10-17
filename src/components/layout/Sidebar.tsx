@@ -49,7 +49,7 @@ export const Sidebar = ({ isCollapsed, accessiblePages, currentPage, onNavigate,
         },
         logoText: { 
             fontWeight: 'bold', 
-            fontSize: '1.25rem', 
+            fontSize: '1.1rem', 
             whiteSpace: 'nowrap',
             opacity: isCollapsed ? 0 : 1,
             transition: 'opacity 0.2s ease-in-out',
@@ -120,7 +120,7 @@ export const Sidebar = ({ isCollapsed, accessiblePages, currentPage, onNavigate,
         <aside style={styles.sidebar}>
             <div style={styles.logoContainer}>
                 <img src="https://i.imgur.com/3Z4Q5g6.png" alt="Logo" width="32" height="32" />
-                {!isCollapsed && <span style={styles.logoText}>MealPro</span>}
+                {!isCollapsed && <span style={styles.logoText}>Meal Planner Pro</span>}
             </div>
             <ul style={styles.navList}>
                 {accessiblePages.map(key => {
